@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "project": "erdos-142-multiroot-cyclotomic-lifts",
+  "author": "Alexander Stephen Donahue",
+  "orcid": "0009-0006-8168-9648",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib": false,
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "axiom_audit_module": "VerifyAxioms",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "forbidden_axioms": [
+    "sorryAx",
+    "Lean.ofReduceBool",
+    "Lean.trustCompiler"
+  ],
+  "leanchecker_fresh": true
+}

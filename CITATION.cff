@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software, Lean 4 formalization, or monograph, please cite it as below."
+title: "Multi-Root Quasipolynomial Cyclotomic Lifting, Vandermonde-Fejer Exponent-5/12 Collapse of the Rankin-O'Bryant Constant, and Above-2/3 Stage-2 Trees up to U = 3/4"
+type: software
+version: 1.0.0
+date-released: 2026-12-26
+authors:
+  - family-names: Donahue
+    given-names: Alexander Stephen
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    affiliation: "Independent Researcher, Spokane, WA, USA"
+    email: "0_0@0thernes.art"
+repository-code: "https://github.com/0thernes/erdos-142-multiroot-cyclotomic-lifts"
+license: Apache-2.0
+keywords:
+  - Erdos Problem 142
+  - arithmetic progressions
+  - Rankin lower bound
+  - Behrend construction
+  - cyclotomic polynomials
+  - Vandermonde determinant
+  - sum of squares
+  - Lean 4

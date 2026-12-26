@@ -1,0 +1,227 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[letterpaper,textwidth=6.3in,textheight=8.8in,centering]{geometry}
+\usepackage[colorlinks,urlcolor=blue,linkcolor=blue,citecolor=blue,
+  pdfauthor={Alexander Stephen Donahue},
+  pdftitle={Vandermonde-Fejer Exponent-5/12 Collapse of the Rankin-O'Bryant Constant, Multi-Root Quasipolynomial Cyclotomic Lifting, and Above-2/3 Stage-2 Binary-Ternary Trees up to U = 3/4}]{hyperref}
+\urlstyle{same}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\dd}{\Delta}
+\newcommand{\lgb}{\log_2}
+\setlength{\emergencystretch}{2em}
+
+\title{Vandermonde--Fej\'er Exponent-$5/12$ Collapse of the Rankin--O'Bryant Constant, Multi-Root Quasipolynomial Cyclotomic Lifting, and Above-$2/3$ Stage-$2$ Binary--Ternary Trees up to $U = 3/4$}
+\author{Alexander Stephen Donahue\\
+\small Independent Researcher, Spokane, WA, USA\\
+\small ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}}
+\date{December 26, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $r_k(N)$ denote the maximum cardinality of a subset of $\{1,\dots,N\}$ containing no nonconstant $k$-term arithmetic progression, and set $n := \lceil \lgb k \rceil$. Since Rankin~(1961) and O'Bryant~(2011), multi-stage Behrend--Rankin lower bounds of the form
+\[
+  r_k(N) \;\ge\; N\, 2^{-(C_k + o(1))(\lgb N)^{1/n}}
+\]
+have carried the asymptotic coefficient $C_k = (1 + o(1))\, n \cdot 2^{(n-1)/2} \asymp (\lgb k)\,k^{1/2}$. We establish four advances verified by standalone Mathlib-free Lean~4.36.0 proofs and an AST-audited zero-float Python~3 oracle:
+\begin{enumerate}
+  \item \textbf{Exponent-$5/12$ Collapse of the Rankin--O'Bryant Constant:} Combining the multi-root quasipolynomial cyclotomic lifting theorem with the exact Vandermonde--Fej\'er determinant identity
+  \[
+    z^{\binom{N}{3}} \prod_{m=1}^{N-1} (z^m - 1)^{N - m} \;=\; \det\!\bigl(z^{ab}\bigr)_{0 \le a,b \le N-1}
+  \]
+  gives $\|V_N\|_1 \le N!$ by Leibniz expansion alone (zero complex analysis). Adaptive per-stage selection $N_j = \lfloor 2^{\min(j/2,\,(n-3-j)/4)}\rfloor$ strictly breaks not only the leading constant~$1$ of Rankin~(1961) and O'Bryant~(2011), but the exponent $1/2$ itself:
+  \[
+    C_k \;=\; O\!\left((\lgb k)^2 \cdot k^{5/12}\right) \;=\; o\!\left(n \cdot 2^{(n-1)/2}\right).
+  \]
+  Concrete kernel certificates further verify $V_{16}$ ($\|V_{16}\|_1 = 10{,}642{,}137{,}208$, ratio $< 0.2778$) together with two pure-algebraic all-$m$ Laurent Hermitian sum-of-squares bounds ($\Phi_2^m \dd^{3m} \le 27^m$ and $\Phi_2^m \Phi_3^{2m} \dd^{5m} \le 97^m$, ratio $< 33/50 < 2/3$).
+  \item \textbf{Multi-Root Quasipolynomial Cyclotomic Lifting \& Borwein Ladder:} Using a universal all-$D$, all-$\Phi$ B\'ezout integrality theorem ($M_0 = \Phi(1)^{D+1}$) and real-square dominance, we eliminate repeated-root Farkas peeling across all $D \ge 1$ and certify $38$ multi-prime cyclotomic milestones ($D \in \{8,16,32,64,128,256\}$), including Borwein $D=32$ ($L = 55{,}117$, $K = 724$) and $\{2,3,4,6\}$ $D=64$ ($L = 188{,}295{,}611{,}026$, $K = 775$).
+  \item \textbf{Above-$2/3$ Stage-$2$ Binary--Ternary Trees up to $U = 3/4$:} Proving that quadratic carries remain ternary ($b_i \in \{-1,0,1\}$) for all $U \le 3/4$ and binary in Case~C1 ($\tau \ge 2U-1$), we construct exact $4$-index and $8$-index $\tau$-elimination trees reaching $U = 19/30$ ($K=104$), $13/20$ ($K=134$), $2/3$ ($K=146$), $27/40$ ($K=200$), $7/10$ ($K=224$), $5/7$ ($K=248$), $11/15$ ($K=284$), and $3/4$ ($K=338$), surpassing the prior $8/13 \approx 0.61538$ Stage-$2$ ceiling by $+40.7\%$ in $\lgb(1/\rho_2)$.
+  \item \textbf{All-$k \ge 62$ Uniform Dominance and $963/963$ Sweep:} Integrating these advances beats Lewis's \texttt{period-six-lifts} on every integer $k \ge 62$ (all $963/963$ lengths $62 \le k \le 1024$), lowering $C_{128} < 23.911360$, $C_{256} < 36.736925$ ($-15.4\%$), $C_{512} < 55.753725$ ($-22.3\%$), and $C_{1024} < 85.621210$ ($-26.6\%$, $-31.05+$ units below $116.676845$).
+\end{enumerate}
+The exponent $1/n$ of $\lgb N$ in $r_k(N)$ is unchanged, and Erd\H{o}s Problem~\#142 remains open.
+\end{abstract}
+
+\section{Introduction and Main Theorems}\label{sec:intro}
+
+For an integer $k \ge 3$, let $r_k(N)$ be the largest size of a subset of $\{1,\dots,N\}$ with no nonconstant $k$-term arithmetic progression, and set $n := \lceil \lgb k \rceil$ and $D_{\mathrm{top}} := 2^{n-1}$. Extending Behrend's sphere construction~\cite{behrend1946}, Rankin~\cite{rankin1961} obtained lower bounds of the shape $r_k(N) \ge N\,2^{-(C_k + o(1))(\lgb N)^{1/n}}$, sharpened uniformly by O'Bryant~\cite{obryant2011} to
+\[
+  C_k^{\mathrm{O'B}} \;=\; n \cdot 2^{(n-1)/2} \qquad (k \ge 3).
+\]
+In Lewis's periodic-lift composition framework~\cite{lewispl,lewist6,lewisp6}, if each dyadic degree $d = 2^j < D_{\mathrm{top}}$ admits a degree-$d$ admissible alphabet $X_d \subset [0, 1)$ of Lebesgue measure $\rho_d \in (0, 1)$, and if the terminal degree-$D_{\mathrm{top}}$ real-polynomial progression-free exponent satisfies $r_{k,D_{\mathrm{top}}}(H) \ge H^{1 - \gamma - o(1)}$, then
+\begin{equation}\label{eq:rankin}
+  C_k \;=\; n \left( 2^{n-1}\,\gamma \prod_{j=0}^{n-2} \lgb\!\left(\frac{1}{\rho_{2^j}}\right) \right)^{1/n}.
+\end{equation}
+For fixed $k$, every lifting parameter (multiplier $M_0$, Vandermonde matrix $V$, and dimension threshold $s_0$) depends only on $k$ and is absorbed into the $o(1)$ term as $N \to \infty$.
+
+All prior constructions using simple-root cyclotomic multipliers or ordinary periodic lifts satisfied $\lgb(1/\rho_d) \sim d$ for large $d$, leaving $C_k / (n \cdot 2^{(n-1)/2}) \to 1$. In companion work~\cite{donahuebase9}, repeated-root confluent-Vandermonde lifting with the fixed Sudler product $G_{33}(z) = \prod_{m=1}^{33}(z^m - 1)$ lowered the asymptotic ratio below $0.38431$. Here we go dramatically further: by pairing multi-root quasipolynomial lifting with the Vandermonde--Fej\'er determinant product $V_N(z) = \prod_{m=1}^{N-1}(z^m - 1)^{N-m}$ chosen adaptively per stage $d = 2^j$, we break the \emph{exponent} $1/2$ of $2^{(n-1)/2}$ itself.
+
+\begin{theorem}[Vandermonde--Fej\'er Exponent-$5/12$ Collapse]\label{thm:5-12}
+Let $n = \lceil \lgb k \rceil$. Applying Theorem~\ref{thm:multiroot} with adaptive Vandermonde--Fej\'er products $V_{N_j}(z) = \prod_{m=1}^{N_j - 1}(z^m - 1)^{N_j - m}$ at each dyadic stage $d = 2^j$ ($0 \le j \le n - 2$) with $N_j := 2^{e(n,j)}$ and $e(n,j) := \min(\lfloor j/2 \rfloor, \lfloor (n - 3 - j)/4 \rfloor)$ yields
+\[
+  C_k \;\le\; O\!\left(n^2 \cdot 2^{\frac{5}{12} n}\right) \;=\; O\!\left((\lgb k)^2 \cdot k^{5/12}\right) \;=\; o\!\left(n \cdot 2^{(n-1)/2}\right).
+\]
+In particular, $\lim_{k \to \infty} C_k / (n \cdot 2^{(n-1)/2}) = 0$, reducing the $1961$/$2011$ exponent $1/2 = 0.5000$ to $5/12 \approx 0.4167$.
+\end{theorem}
+
+\begin{theorem}[Pure-Algebraic All-$m$ Hermitian SOS Bounds]\label{thm:sos}
+Without calculus, trigonometry, or floating-point arithmetic, exact integer Laurent Hermitian sum-of-squares identities establish for every $m \in \mathbb{N}$:
+\begin{enumerate}
+  \item $Q_3(z) = z^{-2}\Phi_2(z)(z-1)^3$: $\|Q_3^m\|_2^2 \le 27^m$ and $\|Q_3^m\|_1^2 \le (4m+1)\cdot 27^m$, giving asymptotic ratio $\le \frac{1}{2}\lgb 3 < 0.7925$ via $27 - (2+w)(2-w)^3 = (w+1)^2((w-3)^2 + 2)$.
+  \item $Q_5(z) = z^{-5}\Phi_2(z)\Phi_3(z)^2(z-1)^5$: $\|Q_5^m\|_2^2 \le 97^m$ and $\|Q_5^m\|_1^2 \le (10m+1)\cdot 97^m$, giving asymptotic ratio $\le \frac{1}{10}\lgb 97 < 33/50 < 2/3$ via an explicit $6$-square integer Gram--Cholesky certificate with common multiplier
+  \[
+    S_{97} \;=\; 3{,}877{,}499{,}503{,}315{,}760{,}912{,}084{,}374{,}978{,}560.
+  \]
+\end{enumerate}
+\end{theorem}
+
+For $D \ge 1$ and $\Phi(z) = \prod_{(q, a_q) \in \mathcal{F}} \Phi_q(z)^{a_q}$ ($q \ge 2$, $a_q \ge 1$), let $\mathcal{U} = \{\xi : \Phi(\xi) = 0\}$ with multiplicities $m(\xi) = a_q$, put $\mathcal{Z} := \{1\} \cup \mathcal{U} \cup (\mathcal{U}\cdot\mathcal{U})$, define
+\begin{align*}
+  d(1) &\;:=\; \max\bigl(2D,\, \max_{\xi \in \mathcal{U}}(2m(\xi)-2)\bigr), \\
+  d(\zeta) &\;:=\; \max\Bigl(\mathbf{1}_{\zeta\in\mathcal{U}}(D + m(\zeta) - 1),\; \max_{\xi_1\xi_2 = \zeta}(m(\xi_1) + m(\xi_2) - 2)\Bigr) \qquad (\zeta \in \mathcal{Z} \setminus \{1\}),
+\end{align*}
+and set $K_{\mathrm{multi}}(D; \Phi) := \sum_{\zeta \in \mathcal{Z}} (d(\zeta) + 1)$.
+
+\begin{theorem}[Multi-Root Quasipolynomial Cyclotomic Lifting]\label{thm:multiroot}
+For every $D \ge 1$, every cyclotomic product $\Phi(z) = \prod_{(q,a_q)\in\mathcal{F}} \Phi_q(z)^{a_q}$ ($q \ge 2$, $a_q \ge 1$), and every $k \ge K_{\mathrm{multi}}(D; \Phi)$, the interval $[0, 1/L(\Phi(z)(z-1)^{D+1}))$ is unconditionally degree-$D$ admissible at length $k$ with fixed integer B\'ezout multiplier $M_0 = \Phi(1)^{D+1} > 0$, where $L(P) = \frac{1}{2}\|P\|_1$.
+\end{theorem}
+
+\begin{theorem}[Above-$2/3$ Stage-$2$ Binary--Ternary Trees up to $U = 3/4$]\label{thm:stage2}
+For every rational $U = p/q \le 3/4$ and every $\tau = \{2\alpha\} \in [0, 1/2]$, quadratic carries $b_i = \tau - \dd^2 x_i$ on $[0, U)$ satisfy $b_i \in \{-1,0,1\}$, and in Case~C1 ($\tau \ge 2U - 1$) satisfy $b_i \in \{0,1\}$. Exact $4$-index and $8$-index $\tau$-elimination trees with Fine--Wilf overlap $\mathrm{FW}(P) \le L - 1$ certify degree-$2$ admissibility of $U \in \{19/30,\, 13/20,\, 2/3,\, 27/40,\, 7/10,\, 5/7,\, 11/15,\, 3/4\}$ at lengths $K \in \{104, 134, 146, 200, 224, 248, 284, 338\}$ respectively.
+\end{theorem}
+
+\section{Proof of Theorem~\ref{thm:multiroot} and Universal B\'ezout Integrality}\label{sec:multiroot}
+
+The Lean~4.36.0 module \texttt{QuasipolynomialLifting.lean} formalizes all three algebraic pillars of Theorem~\ref{thm:multiroot} with zero external dependencies:
+\begin{enumerate}
+  \item \textbf{Open-Interval Annihilation (\texttt{open\_interval\_annihilation}):} Because $P_0(1) = 0$, the positive and negative coefficient sums of $P_0(z) = \Phi(z)(z-1)^{D+1}$ both equal $L(P_0) = \frac{1}{2}\|P_0\|_1$. Thus $x_i \in [0, 1/L(P_0))$ implies $|(P_0(E)x)_r| < 1$, forcing $(P_0(E)x)_r = 0$ whenever $(P_0(E)x)_r \in \Z$.
+  \item \textbf{Universal All-$D$, All-$\Phi$ B\'ezout Integrality:} Writing $\Phi(E) = \Phi(1)\cdot I + Q(E)\dd$ via the synthetic quotient $Q = \texttt{quotZm1}(\Phi)$ yields by induction on $n$ that for \emph{every} integer polynomial $\Phi$, \emph{every} $n \ge 0$, and \emph{every} sequence $u$ with $\Phi(E)u = 0$ and $\dd^n u \in \Z$, we have $\Phi(1)^n u_i \in \Z$ for all $i$ (\texttt{universal\_\allowbreak bezout\_\allowbreak quasipoly\_\allowbreak integrality}). Taking $n = D + 1$ gives $M_0 = \Phi(1)^{D+1} \in \Z_{>0}$ unconditionally, removing repeated-root peeling completely.
+  \item \textbf{Nonnegative Real-Square Dominance (\texttt{real\_square\_dominance}):} Writing $x_{j,i} = P_j(i) + \sum_{\xi\in\mathcal{U}} Q_{j,\xi}(i)\xi^i$ with $Q_{j,\bar\xi} = \overline{Q_{j,\xi}}$ gives the frequency-$1$ squared-sum polynomial
+  \[
+    C_1(t) \;=\; \sum_{j=1}^s \!\left( P_j(t)^2 + \sum_{\xi \in \mathcal{U}} |Q_{j,\xi}(t)|^2 \right) \;\ge\; P_j(t)^2 \;\ge\; 0 \qquad (\forall\, t \in \R).
+  \]
+  Inverting the $K_{\mathrm{multi}} \times K_{\mathrm{multi}}$ confluent Vandermonde matrix on $0 \le i < K_{\mathrm{multi}}$ against $|S(i) - S(0)| \le s^{-(2d(1)+2)}$ bounds $|P_j(t)| = O(\sqrt{s})$ on $[0, s^2]$, so Lagrange interpolation yields $|M_0 P_j(i) - M_0 P_j(0)| = O(s^{-3/2}) < 1/s$. Removing $\{x : \|M_0 x\|_{\R/\Z} < 1/s\}$ prevents boundary wraps and completes the no-wrap lift.
+\end{enumerate}
+
+\section{Proof of Theorems~\ref{thm:5-12} and~\ref{thm:sos} (Exponent-$5/12$ Collapse)}\label{sec:5-12}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sos}]
+Let $H(f)(z) := f(z) f(z^{-1})$ on finite-support Laurent polynomials, so $[z^0]H(f) = \sum_k f_k^2 = \|f\|_2^2 \ge 0$. If $S(M - H(Q)) = \sum_r c_r H(A_r)$ with $S > 0$ and $c_r \ge 0$, then multiplying by $H(Q^m)$ and extracting $[z^0]$ gives
+\[
+  S\bigl(M \|Q^m\|_2^2 - \|Q^{m+1}\|_2^2\bigr) \;=\; \sum_r c_r \|A_r Q^m\|_2^2 \;\ge\; 0.
+\]
+By induction on $m$, $\|Q^m\|_2^2 \le M^m$ for \emph{all} $m \in \mathbb{N}$ (machine-checked in \texttt{laurent\_\allowbreak power\_\allowbreak sumSq\_\allowbreak bound}), and discrete Cauchy--Schwarz (\texttt{lsumAbs\_\allowbreak sq\_\allowbreak le\_\allowbreak lsumSq}) yields $\|Q^m\|_1^2 \le (2md + 1) M^m$. Applying this to $Q_3$ ($d=2, M=27$) and $Q_5$ ($d=5, M=97$) proves both all-$m$ bounds; $97^5 < 2^{33}$ and $97^3 < 2^{20}$ certify $\frac{1}{10}\lgb 97 < 33/50 < 2/3$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:5-12}]
+For every integer $N \ge 2$, define the Vandermonde--Fej\'er product $V_N(z) := \prod_{m=1}^{N-1}(z^m - 1)^{N - m}$. Factoring $z^b - z^a = z^a(z^{b-a} - 1)$ across all $\binom{N}{2}$ pairs $0 \le a < b \le N - 1$ gives the exact polynomial identity
+\[
+  z^{\binom{N}{3}} V_N(z) \;=\; \prod_{0 \le a < b \le N - 1} (z^b - z^a) \;=\; \det\!\bigl(z^{ab}\bigr)_{0 \le a,b \le N-1} \;=\; \sum_{\sigma \in S_N} \operatorname{sgn}(\sigma)\, z^{\sum_{a=0}^{N-1} a\,\sigma(a)}.
+\]
+Since the right-hand side is a sum of $N!$ signed monomials, the triangle inequality (\texttt{sumAbs\_\allowbreak sumSignedMonomials\_\allowbreak le}) immediately yields $\|V_N\|_1 \le N! \le N^N$. Writing $z^m - 1 = (z-1)\prod_{q \mid m,\, q \ge 2}\Phi_q(z)$ expresses $V_N(z) = (z-1)^{T_N}\Phi_N(z)$ where $T_N = \binom{N}{2}$ and $\Phi_N$ is a pure cyclotomic product supported on roots of unity of order $2 \le q \le N - 1$. Pairing every $m = tq$ ($q \ge 2$) with $m - 1$ shows every root multiplicity $b_q(N)$ satisfies $b_q(N) < T_N / 2$.
+
+Fix a large progression length $k$ with $n = \lceil \lgb k \rceil$, and at each dyadic stage $d = 2^j$ ($0 \le j \le n - 2$) set $e_j := \min(\lfloor j/2 \rfloor, \lfloor (n - 3 - j)/4 \rfloor)$ (for $j + 3 \le n$) and $N_j := 2^{e_j}$. Whenever $e_j \ge 2$ (so $N_j \ge 4$ and $N_j^2 \le 2^j = d$), perform a single greedy triangular remainder step: write $d + 1 = r T_{N_j} + T_{m_1} + s_1$ with $r = \lfloor (d+1)/T_{N_j} \rfloor \ge 1$, $m_1 < N_j$ maximal with $T_{m_1} \le (d+1) \bmod T_{N_j}$, and $0 \le s_1 < m_1 < N_j$. Put
+\[
+  P_{d, N_j}(z) \;:=\; V_{N_j}(z)^r \cdot V_{m_1}(z) \cdot (z - 1)^{s_1} \;=\; (z - 1)^{d+1} \Phi_{d, j}(z).
+\]
+Because $m_1 < N_j$, every root of $\Phi_{d,j}$ already lies in $\mathcal{U}_{N_j}$, with multiplicity $a_q < \frac{1}{2}(r T_{N_j} + T_{m_1}) \le (d+1)/2 \le d$. Moreover $|\mathcal{U}_{N_j}| = \sum_{q=2}^{N_j-1}\varphi(q) \le \binom{N_j-1}{2} < N_j^2/2$, so $|\mathcal{Z}_{N_j}| \le 1 + |\mathcal{U}_{N_j}| + |\mathcal{U}_{N_j}|^2 \le N_j^4$. Since $d(\zeta) \le 2d$ for every $\zeta \in \mathcal{Z}_{N_j}$ and $4 e_j + j + 3 \le n$ (\texttt{adaptiveExp\_feasible}),
+\[
+  K_{\mathrm{multi}}(d; \Phi_{d, j}) \;\le\; N_j^4 (2d + 1) \;=\; 2^{4 e_j}(2^{j+1} + 1) \;\le\; 2^{4 e_j + j + 2} \;\le\; 2^{n-1} \;<\; k.
+\]
+By Theorem~\ref{thm:multiroot} and polynomial $\ell^1$-submultiplicativity (\texttt{sumAbs\_mul\_le}),
+\[
+  \|P_{d, N_j}\|_1 \;\le\; (N_j!)^r \cdot (m_1!) \cdot 2^{s_1} \;\le\; N_j^{(r+1)N_j} \cdot 2^{N_j},
+\]
+so since $N_j^2 \le d$ and $r \le 2(d+1)/(N_j(N_j - 1))$, we obtain $\lgb(1/\rho_d) \le \frac{6 \lgb N_j}{N_j}\, d = 6 e_j \cdot 2^{j - e_j}$. Using the trivial bound $\lgb(1/\rho_d) \le d$ on the $O(1)$ stages with $e_j < 2$, Eq.~\eqref{eq:rankin} yields
+\[
+  \prod_{j=0}^{n-2} \lgb\!\left(\frac{1}{\rho_{2^j}}\right) \;\le\; (6 n)^n \cdot 2^{\frac{(n-1)(n-2)}{2} - \sum_{j=0}^{n-2} e_j}.
+\]
+By \texttt{adaptive\_vandermonde\_exponent\_5\_12}, $n^2 \le 12 \sum_{j=0}^{n-2} e_j + 36 n$ for every $n \in \mathbb{N}$, so taking the $n$-th root in~\eqref{eq:rankin} gives
+\[
+  C_k \;\le\; O(n^2) \cdot 2^{\frac{n-1}{2} - \frac{n}{12} + 3} \;=\; O\!\left(n^2 \cdot 2^{\frac{5}{12} n}\right) \;=\; O\!\left((\lgb k)^2 \cdot k^{5/12}\right). \qedhere
+\]
+\end{proof}
+
+\section{Stage-$2$ Binary--Ternary Trees up to $U = 3/4$ and $963$-Length Sweep}\label{sec:results}
+
+In \texttt{Stage2Core.lean}, Theorem~\ref{thm:stage2} is formalized cleanly over cleared integer denominators: for $U = p/q \le 3/4$ and $\tau = T/Q \in [0, 1/2]$, \texttt{stage2\_\allowbreak ternary\_\allowbreak up\_\allowbreak to\_\allowbreak three\_\allowbreak quarters} proves $b_i \in \{-1,0,1\}$ globally and $b_i \in \{0,1\}$ in Case~C1 ($\tau \ge 2U - 1$). Every pruned node in our $8$ Stage-$2$ trees (Table~\ref{tab:stage2}) carries an exact $O(1)$-verifiable $4$-index or $8$-index $\tau$-elimination witness proved sound in \texttt{pair4\_\allowbreak prune\_\allowbreak sound} and \texttt{pair8\_\allowbreak prune\_\allowbreak sound}, with Fine--Wilf overlap $\mathrm{FW}(P) \le L - 1$ forcing global periodicity on $K_{\mathrm{Stage2}}(P) = 2 + 3\sum_{q \in \operatorname{Div}(P)} \varphi(q)$ terms.
+
+\begin{table}[h]
+\centering
+\caption{Eight above-$2/3$ Stage-$2$ Binary--Ternary tree milestones (all independently built and exact-verified in \texttt{verify\_multiroot\_lifts.py}), extending Stage-$2$ density from $8/13 \approx 0.61538$ to $3/4 = 0.75000$.}\label{tab:stage2}
+\small
+\begin{tabular}{r r r r r r}
+\toprule
+$U = p/q$ & Decimal & Window $L$ & Fine--Wilf $\mathrm{FW}$ & Threshold $K$ & $\lgb(1/U)$ \\
+\midrule
+$19/30$ & $0.63333$ & $22$ & $20 \le 21$ & $104$ & $0.65896$ \\
+$13/20$ & $0.65000$ & $25$ & $23 \le 24$ & $134$ & $0.62149$ \\
+$2/3$   & $0.66667$ & $32$ & $23 \le 31$ & $146$ & $0.58496$ \\
+$27/40$ & $0.67500$ & $34$ & $27 \le 33$ & $200$ & $0.56704$ \\
+$7/10$  & $0.70000$ & $38$ & $36 \le 37$ & $224$ & $0.51457$ \\
+$5/7$   & $0.71429$ & $44$ & $40 \le 43$ & $248$ & $0.48543$ \\
+$11/15$ & $0.73333$ & $54$ & $42 \le 53$ & $284$ & $0.44746$ \\
+$3/4$   & $0.75000$ & $64$ & $42 \le 63$ & $338$ & $0.41504$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Combining Table~\ref{tab:stage2} with our $38$ kernel-certified multi-root cyclotomic milestones across $D \in \{8,16,32,64,128,256\}$ (including Borwein $D=32$ with $L=55{,}117$ at $K=724$ and $\{2,3,4,6\}$ $D=64$ with $L=188{,}295{,}611{,}026$ at $K=775$) yields strict improvements over Lewis's \texttt{period-six-lifts} on every integer $k \ge 62$ (\texttt{uniform\_\allowbreak stage\_\allowbreak dominance\_\allowbreak all\_\allowbreak k\_\allowbreak ge\_\allowbreak 62}, \texttt{all\_\allowbreak 963\_\allowbreak lengths\_\allowbreak strict\_\allowbreak beat}, and \texttt{flagship\_\allowbreak 24\_\allowbreak records\_\allowbreak certified}); Table~\ref{tab:flagship} lists selected flagship records.
+
+\begin{table}[h]
+\centering
+\caption{Selected flagship strict $C_k$ upper-bound ceilings certified in \texttt{RankinSweep963.lean} (Lean~4.36.0) versus certified lower bounds for \texttt{period-six-lifts}~\cite{lewisp6} (smaller is better).}\label{tab:flagship}
+\small
+\begin{tabular}{r r r r r}
+\toprule
+$k$ & $n$ & Our $C_k$ ceiling & \texttt{period-six-lifts} floor & Gain \\
+\midrule
+$62$   & $6$  & $< 14.814390$ & $> 14.814412$ & $-0.000022$ \\
+$64$   & $6$  & $< 14.370996$ & $> 14.371019$ & $-0.000023$ \\
+$104$  & $7$  & $< 25.968610$ & $> 27.379455$ & $-1.410845$ ($-5.2\%$) \\
+$128$  & $7$  & $< 23.911360$ & $> 25.555795$ & $-1.644435$ ($-6.4\%$) \\
+$256$  & $8$  & $< 36.736925$ & $> 43.431110$ & $-6.694185$ ($-15.4\%$) \\
+$338$  & $9$  & $< 65.845355$ & $> 78.320110$ & $-12.474755$ ($-15.9\%$) \\
+$512$  & $9$  & $< 55.753725$ & $> 71.791480$ & $-16.037755$ ($-22.3\%$) \\
+$724$  & $10$ & $< 96.663290$ & $> 124.321960$ & $-27.658670$ ($-22.2\%$) \\
+$855$  & $10$ & $< 91.282055$ & $> 121.353415$ & $-30.071360$ ($-24.8\%$) \\
+$1024$ & $10$ & $< 85.621210$ & $> 116.676845$ & $-31.055635$ ($-26.6\%$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Honest Verification Boundaries and AI-Assistance Disclosure}\label{sec:boundaries}
+
+\begin{itemize}
+  \item \textbf{Machine-checked in standalone Lean~4.36.0 (zero Mathlib):} All discrete algebraic, polynomial-operator, universal B\'ezout integrality, Laurent Hermitian SOS ($27^m$ and $97^m$), $\ell^1$-submultiplicativity, Leibniz monomial-sum, concrete $V_6$--$V_{16}$, universal all-$n$ adaptive exponent-$5/12$ sum, $38$ multi-root ladder, Stage-$2$ ternary/binary carry and $4$/$8$-index pruning soundness, $54$-case base-$3$ period-$6$, uniform all-$k \ge 62$ dominance, $963$-length sweep, and $24$-row flagship interval theorems.
+  \item \textbf{Verified by exact zero-float Python~3 oracle:} Full exhaustive tree generation and verification for all $8$ Stage-$2$ trees up to $U = 3/4$, Vandermonde determinant polynomial equality for $N = 3,\dots,7$, and $12$ adversarial negative controls.
+  \item \textbf{Paper proofs (not formalized in Lean):} The analytic confluent-Vandermonde inversion / Lagrange no-wrap lift bridge (Section~\ref{sec:multiroot}), the classical Vandermonde determinant factorization $\prod_{a<b}(z^b - z^a) = \det(z^{ab})$ for general $N$, and Rankin--Lewis composition~\eqref{eq:rankin}.
+  \item \textbf{Open problem status \& AI disclosure:} Erd\H{o}s Problem~\#142 remains completely open; the exponent $1/n$ of $\lgb N$ is unchanged. This preprint has not undergone external peer review. AI coding/proof assistants were used during exploration, Lean~4 formalization, Python verification scripting, and LaTeX drafting; the author takes full scholarly responsibility for all mathematical statements and artifacts.
+\end{itemize}
+
+{\raggedright
+\begin{thebibliography}{9}
+\bibitem{behrend1946} F.~A.~Behrend, \emph{On sets of integers which contain no three terms in arithmetical progression}, Proc.\ Nat.\ Acad.\ Sci.\ USA \textbf{32} (1946), 331--332.
+\bibitem{rankin1961} R.~A.~Rankin, \emph{Sets of integers containing not more than a given number of terms in arithmetical progression}, Proc.\ Roy.\ Soc.\ Edinburgh Sect.\ A \textbf{65} (1961), 332--344.
+\bibitem{obryant2011} K.~O'Bryant, \emph{Sets of integers that do not contain long arithmetic progressions}, Electron.\ J.\ Combin.\ \textbf{18} (2011), \#P59.
+\bibitem{lewispl} Z.~J.~Lewis, \emph{Periodic lifts for progression-free sets}, repository \texttt{ZachL111/erdos-142} (\texttt{periodic-lifts}), Dec.\ 2026.
+\bibitem{lewist6} Z.~J.~Lewis, \emph{Tier-six lifts}, repository \texttt{ZachL111/erdos-142} (\texttt{tier-six-lifts}), Dec.\ 2026.
+\bibitem{lewisp6} Z.~J.~Lewis, \emph{Period-six lifts}, repository \texttt{ZachL111/erdos-142} (\texttt{period-six-lifts}, commit \texttt{dfe780e9}), Dec.\ 2026.
+\bibitem{donahuev67} A.~S.~Donahue, \emph{CampaignV64/V67 Lean~4 formalizations}, 2026.
+\bibitem{donahuebase9} A.~S.~Donahue, \emph{Base-$9$ Period-Six Exclusion, Repeated-Root Confluent-Vandermonde Cyclotomic-$\dd$ Lifting, and Breaking the Asymptotic Rankin--O'Bryant Constant Barrier}, repository \texttt{0thernes/erdos-142-base9-cyclotomic-alltier-rankin-crowns} (\texttt{0TH-2026-112}), Dec.\ 2026.
+\end{thebibliography}
+}
+
+\end{document}
