@@ -1,0 +1,76 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Alexander Stephen Donahue
+name: Sovereign Lean 4.36.0 + LeanChecker + Zero-Float Oracle CI
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan and pinned Lean 4.36.0 toolchain
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+
+      - name: Build zero-Mathlib Lean 4.36.0 suite (warningAsError=true, autoImplicit=false)
+        run: |
+          lake build MultiRootLifts Challenge Solution VerifyAxioms
+
+      - name: Audit axioms (strict allowlist [propext, Classical.choice, Quot.sound])
+        run: |
+          lake env lean VerifyAxioms.lean > /tmp/axioms_report.txt
+          cat /tmp/axioms_report.txt
+          python3 -c "
+          import pathlib, re, sys
+          txt = pathlib.Path('/tmp/axioms_report.txt').read_text(encoding='utf-8')
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          for bad in ('sorryAx', 'ofReduceBool', 'trustCompiler'):
+              if bad in txt:
+                  sys.exit(f'ERROR: forbidden axiom {bad} found!')
+          joined = re.sub(r'\n\s+', ' ', txt)
+          lines = [ln.strip() for ln in joined.splitlines() if ln.strip()]
+          assert len(lines) == 23, f'Expected 23 audited declarations, got {len(lines)}'
+          for ln in lines:
+              if 'does not depend on any axioms' in ln:
+                  continue
+              m = re.search(r'depends on axioms:\s*\[([^\]]+)\]', ln)
+              assert m, f'Unparsed axiom line: {ln}'
+              axs = {a.strip() for a in m.group(1).split(',') if a.strip()}
+              extra = axs - allowed
+              assert not extra, f'Disallowed axioms {extra} in: {ln}'
+          print('ALL 23/23 AUDITED DECLARATIONS STRICTLY WITHIN [propext, Classical.choice, Quot.sound].')
+          "
+
+      - name: Independent kernel replay via leanchecker --fresh
+        run: |
+          lake env leanchecker --fresh Solution
+          lake env leanchecker --fresh VerifyAxioms
+
+      - name: Live Lean 4.36.0 kernel tamper rejection test
+        run: |
+          if printf 'import MultiRootLifts.RankinSweep963\ntheorem fake_1024 : MultiRootLifts.RankinSweep963.checkFlagship (1024, 10, 84000000, 116676845) = true := by decide +kernel\n' | lake env lean --stdin; then
+            echo "ERROR: tampered theorem unexpectedly accepted!"
+            exit 1
+          fi
+          echo "PASS: tampered theorem rejected by Lean 4.36.0 kernel."
+
+      - name: Run AST-audited zero-float Python 3 oracle & 12 negative controls
+        run: |
+          python3 -u scripts/verify_multiroot_lifts.py
+
+      - name: Verify SHA-256 checksums manifest
+        run: |
+          sha256sum --strict -c CHECKSUMS.sha256
